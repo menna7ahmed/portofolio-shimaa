@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>شيماء حسني — محللة بيانات</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f2345;
+    --navy2: #1b3a6b;
+    --gold: #c8a84b;
+    --gold2: #e8c97a;
+    --cream: #f8f5ef;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --dark: #1a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(15,35,69,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 5vw;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+    padding-top: 80px;
+  }
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--gold);
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: var(--white); line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .hero-name em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    line-height: 1.7; max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 0.4rem;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(200,168,75,0.5); color: var(--gold);
+    padding: 0.85rem 2rem; border-radius: 0.4rem;
+    font-weight: 500; font-size: 0.9rem; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,168,75,0.08); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem; margin-top: 3rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--gold); font-weight: 700;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; letter-spacing: 0.06em; }
+
+  .hero-visual {
+    animation: fadeUp 0.9s 0.2s ease both;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 1rem; padding: 1.4rem 1.8rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero-card-label { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .hero-card-val { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); }
+  .hero-card-sub { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; }
+  .hero-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  #hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  section { padding: 6rem 5vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-desc { font-size: 1rem; color: var(--gray); line-height: 1.8; max-width: 540px; }
+  .divider-gold {
+    width: 3.5rem; height: 3px; background: var(--gold);
+    border-radius: 2px; margin: 1.2rem 0 3rem;
+  }
+
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .about-skills { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .skill-item label {
+    font-size: 0.82rem; font-weight: 600; color: var(--navy);
+    display: flex; justify-content: space-between; margin-bottom: 0.4rem;
+  }
+  .skill-bar { height: 5px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; background: linear-gradient(90deg, var(--navy2), var(--gold));
+    border-radius: 3px; animation: grow 1.2s ease both;
+    transform-origin: left;
+  }
+  @keyframes grow { from { width: 0 !important; } }
+
+  .about-right p { font-size: 1rem; color: var(--gray); line-height: 1.85; margin-bottom: 1.2rem; }
+  .achievement-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    color: var(--white); padding: 1rem 1.5rem; border-radius: 0.75rem;
+    margin-top: 1rem; border-left: 4px solid var(--gold);
+  }
+
+  #projects { background: var(--cream); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+
+  .project-card {
+    background: var(--white); border-radius: 1.2rem; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(15,35,69,0.12); }
+
+  .project-img-wrap { position: relative; overflow: hidden; height: 220px; background: #e5e7eb; display: flex; align-items: center; justify-content: center; }
+  .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .project-card:hover .project-img-wrap img { transform: scale(1.05); }
+  .project-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,35,69,0.85) 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 1.2rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover .project-overlay { opacity: 1; }
+  .overlay-tag {
+    background: var(--gold); color: var(--navy);
+    padding: 0.3rem 0.8rem; border-radius: 2rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+  }
+
+  .project-body { padding: 1.5rem; }
+  .project-tool {
+    display: inline-block; background: rgba(27,58,107,0.08);
+    color: var(--navy2); padding: 0.25rem 0.7rem; border-radius: 2rem;
+    font-size: 0.72rem; font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--navy); margin-bottom: 0.6rem; line-height: 1.3;
+  }
+  .project-desc { font-size: 0.86rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--cream); color: var(--navy2);
+    padding: 0.2rem 0.65rem; border-radius: 2rem;
+    font-size: 0.7rem; font-weight: 500;
+    border: 1px solid rgba(27,58,107,0.12);
+  }
+
+  #skills { background: var(--navy); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-desc { color: rgba(255,255,255,0.55); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 1rem; padding: 1.5rem; text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(200,168,75,0.5); transform: translateY(-4px); }
+  .skill-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .skill-name { font-weight: 600; color: var(--white); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .skill-sub { font-size: 0.75rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+  #certs { background: var(--white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1.5rem; }
+  .cert-card {
+    border: 1.5px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cert-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(200,168,75,0.1); }
+  .cert-icon {
+    width: 44px; height: 44px; border-radius: 0.75rem;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cert-name { font-weight: 600; color: var(--navy); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--gray); }
+
+  #contact {
+    background: linear-gradient(135deg, var(--navy) 0%, #0a1628 100%);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc { color: rgba(255,255,255,0.55); margin: 0 auto 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(200,168,75,0.2);
+    color: var(--white); text-decoration: none; padding: 0.9rem 1.8rem;
+    border-radius: 0.75rem; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .contact-link:hover { background: rgba(200,168,75,0.12); border-color: var(--gold); color: var(--gold); }
+
+  footer {
+    background: #080f1e; text-align: center;
+    padding: 1.8rem; font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 999; display: none; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 1.2rem; overflow: hidden;
+    max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto;
+  }
+  .modal img { width: 100%; display: block; }
+  .modal-info { padding: 1.5rem 2rem; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .modal-desc { font-size: 0.92rem; color: var(--gray); line-height: 1.75; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--white); border: none; border-radius: 50%;
+    width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">شيماء حسني</div>
+  <ul class="nav-links">
+    <li><a href="#about">نبذة</a></li>
+    <li><a href="#projects">المشاريع</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#certs">الشهادات</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-tag">📊 محللة بيانات · Excel · Power BI · SQL · Tableau</div>
+      <h1 class="hero-name">شيماء<br/><em>حسني كامل</em></h1>
+      <p class="hero-subtitle">
+        أحول البيانات الخام إلى رؤى قابلة للتنفيذ. متخصصة في لوحات المعلومات باستخدام Power BI و Excel و SQL.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">مشاريعي</a>
+        <a href="https://www.linkedin.com/in/aewaegaepaeoaep-aesaevaesaeyaesabraeqaeyaepaeuaepaes-share-7466592719348568064-TTyo" target="_blank" class="btn-outline">LinkedIn ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">5+</div><div class="stat-label">مشاريع كاملة</div></div>
+        <div><div class="stat-num">4</div><div class="stat-label">أدوات تحليل</div></div>
+        <div><div class="stat-num">بنوك</div><div class="stat-label">تدريبات عملية</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-label">آخر مشروع</div>
+        <div class="hero-card-val">تحليل مبيعات الشحن</div>
+        <div class="hero-card-sub">2.36 مليار مبيعات · 93.4 مليون أرباح</div>
+      </div>
+      <div class="hero-cards-row">
+        <div class="hero-card">
+          <div class="hero-card-label">إجمالي التحليلات</div>
+          <div class="hero-card-val">5</div>
+          <div class="hero-card-sub">مشروع واقعي</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">البيانات الضخمة</div>
+          <div class="hero-card-val">1M+</div>
+          <div class="hero-card-sub">صفوف تم تحليلها</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">الأدوات</div>
+        <div class="hero-card-val" style="font-size:1.1rem; color: rgba(255,255,255,0.8); font-family:'DM Sans',sans-serif; font-weight:400;">
+          Excel · Power BI · SQL · Tableau
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">من أنا</div>
+        <h2 class="section-title">محللة بيانات<br/>شغوفة بالدقة</h2>
+        <div class="divider-gold"></div>
+        <div class="about-skills">
+          <div class="skill-item"><label><span>Excel</span><span>95%</span></label><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+          <div class="skill-item"><label><span>Power BI</span><span>90%</span></label><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill-item"><label><span>SQL</span><span>85%</span></label><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><label><span>Tableau</span><span>85%</span></label><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><label><span>تحليل البيانات</span><span>95%</span></label><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        </div>
+      </div>
+      <div class="about-right">
+        <p>
+          محللة بيانات حديثة التخرج بشهادة في تحليل البيانات، ومشاريع حقيقية باستخدام Excel و Power BI و SQL و Tableau.
+        </p>
+        <p>
+          أكملت منحة تحليل بيانات شملت العمل على مجموعات بيانات حقيقية لتحليل المبيعات والبيانات الطبية والتجارة الإلكترونية، وبناء لوحات معلومات تفاعلية وكاملة.
+        </p>
+        <p>
+          إلى جانب تحليل البيانات، لدي تدريبات في البنوك وكورسات HR ومهارات العرض التقديمي، مما يضيف بعداً احترافياً لتحليلاتي.
+        </p>
+        <div class="achievement-badge">
+          <div class="badge-icon">🏆</div>
+          <div class="badge-text">
+            <strong>منحة تحليل البيانات</strong>
+            <span>مشاريع واقعية · Excel · Power BI · SQL · Tableau</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <div class="section-label">أعمالي</div>
+        <h2 class="section-title">المشاريع</h2>
+        <div class="divider-gold" style="margin-bottom:0"></div>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- مشروع 1: مبيعات الشحن -->
+      <div class="project-card" onclick="openModal('shipping')">
+        <div class="project-img-wrap">
+          <img src="WhatsApp Image 2026-05-31 at 8.49.28 PM.jpeg" alt="تحليل مبيعات الشحن" onerror="this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;color:gray;>📦 صورة الشحن</div>'"/>
+          <div class="project-overlay"><span class="overlay-tag">اضغط للتكبير</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI · Excel</span>
+          <h3 class="project-title">📦 تحليل مبيعات الشحن</h3>
+          <p class="project-desc">تحليل إجمالي المبيعات (2.36 مليار) والأرباح (93.4 مليون) حسب المنطقة والعميل. تحديد الدول الأكثر ربحية والأشهر الأعلى مبيعاً.</p>
+          <div class="project-tags"><span class="tag">2.36B مبيعات</span><span class="tag">2020-2021</span><span class="tag">Consumer/Corporate</span><span class="tag">7 دول</span></div>
+        </div>
+      </div>
+
+      <!-- مشروع 2: تحليل الأدوية -->
+      <div class="project-card" onclick="openModal('pharma')">
+        <div class="project-img-wrap">
+          <img src="WhatsApp Image 2026-05-31 at 8.50.35 PM.jpeg" alt="تحليل مبيعات الأدوية" onerror="this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;color:gray;>💊 صورة الأدوية</div>'"/>
+          <div class="project-overlay"><span class="overlay-tag">اضغط للتكبير</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI · Excel</span>
+          <h3 class="project-title">💊 تحليل مبيعات الأدوية</h3>
+          <p class="project-desc">تحليل 10,600 وحدة مباعة حسب التصنيف الدوائي (M01AB, N05B, etc.) وأيام الأسبوع. تحديد الأيام الأقل مبيعاً لإعادة توزيع العروض.</p>
+          <div class="project-tags"><span class="tag">10.6K وحدة</span><span class="tag">7 تصنيفات</span><span class="tag">تحليل أسبوعي</span><span class="tag">2.02K متوسط</span></div>
+        </div>
+      </div>
+
+      <!-- مشروع 3: متجر الملابس ZARA -->
+      <div class="project-card" onclick="openModal('clothing')">
+        <div class="project-img-wrap">
+          <img src="WhatsApp Image 2026-05-31 at 8.51.27 PM.jpeg" alt="تحليل متجر الملابس ZARA" onerror="this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;color:gray;>👕 صورة الملابس</div>'"/>
+          <div class="project-overlay"><span class="overlay-tag">اضغط للتكبير</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI · Tableau</span>
+          <h3 class="project-title">👕 تحليل متجر الملابس ZARA</h3>
+          <p class="project-desc">المنتج الأعلى مبيعاً TMDL، ومبيعات الرجال (91.6%) مقابل النساء (8.4%). إجمالي المبيعات 38.99M، الأرباح 15.60M.</p>
+          <div class="project-tags"><span class="tag">TMDL</span><span class="tag">91.6% رجال</span><span class="tag">460K كمية</span><span class="tag">15.60M أرباح</span></div>
+        </div>
+      </div>
+
+      <!-- مشروع 4: تحليل بيانات الخرف -->
+      <div class="project-card" onclick="openModal('dementia')">
+        <div class="project-img-wrap">
+          <img src="WhatsApp Image 2026-05-31 at 8.52.41 PM.jpeg" alt="تحليل بيانات الخرف" onerror="this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;color:gray;>🏥 صورة الخرف</div>'"/>
+          <div class="project-overlay"><span class="overlay-tag">اضغط للتكبير</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Tableau · Power BI</span>
+          <h3 class="project-title">🏥 تحليل بيانات الخرف</h3>
+          <p class="project-desc">تحليل 245 حالة، العلاقة بين التشخيص والعمر والجنس والمستوى التعليمي. 88.11% غير مصابين، والتعليم العالي مرتبط بانخفاض الحالات.</p>
+          <div class="project-tags"><span class="tag">245 حالة</span><span class="tag">61.89% إناث</span><span class="tag">تحليل تعليمي</span><span class="tag">CDR</span></div>
+        </div>
+      </div>
+
+      <!-- مشروع 5: تحليل العملاء والتسويق -->
+      <div class="project-card" onclick="openModal('customer')">
+        <div class="project-img-wrap">
+          <img src="WhatsApp Image 2026-05-31 at 8.54.04 PM.jpeg" alt="تحليل العملاء والتسويق" onerror="this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;color:gray;>📈 صورة العملاء</div>'"/>
+          <div class="project-overlay"><span class="overlay-tag">اضغط للتكبير</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI · SQL</span>
+          <h3 class="project-title">📈 تحليل العملاء والتسويق</h3>
+          <p class="project-desc">تحليل سلوك 2205 عميل حسب الحالة الاجتماعية والتعليم ووجود الأطفال. متوسط إنفاق العميل 562.76، وإجمالي المبيعات 1M+.</p>
+          <div class="project-tags"><span class="tag">2205 عميل</span><span class="tag">562.76 متوسط</span><span class="tag">12K زيارات شهرية</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">ما أستخدمه</div>
+    <h2 class="section-title">المهارات التقنية</h2>
+    <div class="divider-gold"></div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Power BI</div><div class="skill-sub">لوحات المعلومات، DAX، نمذجة البيانات</div></div>
+      <div class="skill-card"><div class="skill-icon">📗</div><div class="skill-name">Excel</div><div class="skill-sub">Pivot Tables، الدوال المتقدمة، الرسوم البيانية</div></div>
+      <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div><div class="skill-sub">استعلامات، تجميع، تحليل قواعد البيانات</div></div>
+      <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">Tableau</div><div class="skill-sub">تصور البيانات، لوحات تفاعلية</div></div>
+      <div class="skill-card"><div class="skill-icon">🧹</div><div class="skill-name">تنظيف البيانات</div><div class="skill-sub">معالجة القيم المفقودة، تحويل البيانات</div></div>
+      <div class="skill-card"><div class="skill-icon">🎤</div><div class="skill-name">مهارات العرض</div><div class="skill-sub">تقديم القصص من البيانات</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="section-inner">
+    <div class="section-label">الشهادات</div>
+    <h2 class="section-title">الدورات والشهادات</h2>
+    <div class="divider-gold"></div>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-icon">🏆</div><div><div class="cert-name">منحة تحليل البيانات</div><div class="cert-issuer">مسار كامل · Excel, Power BI, SQL, Tableau</div></div></div>
+      <div class="cert-card"><div class="cert-icon">🏦</div><div><div class="cert-name">تدريبات في البنوك</div><div class="cert-issuer">فهم بيئة العمل البنكي وتحليل البيانات المالية</div></div></div>
+      <div class="cert-card"><div class="cert-icon">👔</div><div><div class="cert-name">كورسات HR</div><div class="cert-issuer">تحليل بيانات الموارد البشرية</div></div></div>
+      <div class="cert-card"><div class="cert-icon">🎤</div><div><div class="cert-name">مهارات العرض التقديمي</div><div class="cert-issuer">تقديم البيانات بشكل قصصي مؤثر</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">تواصل معي</div>
+    <h2 class="section-title">لنعمل معاً</h2>
+    <p class="section-desc">مفتوحة لفرص تحليل البيانات، المشاريع المستقلة، والتعاون. تواصلي معي!</p>
+    <div class="contact-links">
+      <a href="tel:+201022059618" class="contact-link">📞 01022059618</a>
+      <a href="https://www.linkedin.com/in/aewaegaepaeoaep-aesaevaesaeyaesabraeqaeyaepaeuaepaes-share-7466592719348568064-TTyo" target="_blank" class="contact-link">🔗 LinkedIn</a>
+      <a href="#" class="contact-link">📍 مصر</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © شيماء حسني كامل · محللة بيانات · مصر
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="modalImg" src="" alt=""/>
+    <div class="modal-info">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projectsData = {
+  shipping: {
+    img: 'WhatsApp Image 2026-05-31 at 8.49.28 PM.jpeg',
+    title: '📦 تحليل مبيعات الشحن',
+    desc: 'لوحة تحكم تفاعلية لتحليل مبيعات الشحن خلال 2020-2021. إجمالي المبيعات 2.36 مليار وإجمالي الأرباح 93.4 مليون. تم تحليل الأداء حسب شريحة العميل (Consumer vs Corporate) وحسب 7 دول (مصر، السعودية، العراق، المغرب، الجزائر). تم اكتشاف الاتجاهات الموسمية والشهرية لتخطيط المخزون والحملات التسويقية.'
+  },
+  pharma: {
+    img: 'WhatsApp Image 2026-05-31 at 8.50.35 PM.jpeg',
+    title: '💊 تحليل مبيعات الأدوية',
+    desc: 'تحليل 10,600 وحدة مباعة حسب التصنيف الدوائي (M01AB, N05B, M01AE, N02BA, N02BE, R03, R06). تم تحديد أيام الأسبوع الأكثر والأقل نشاطاً، والمتوسط اليومي للكميات 2,020 وحدة.'
+  },
+  clothing: {
+    img: 'WhatsApp Image 2026-05-31 at 8.51.27 PM.jpeg',
+    title: '👕 تحليل متجر الملابس ZARA',
+    desc: 'تحليل 252 منتج، إجمالي المبيعات 38.99 مليون، الأرباح 15.60 مليون، الكميات المباعة 460 ألف وحدة. المنتج الأعلى مبيعاً TMDL، مبيعات الرجال 91.6% مقابل 8.4% للنساء. تم تحليل تأثير العروض الترويجية (52.38% من المنتجات ترويجية).'
+  },
+  dementia: {
+    img: 'WhatsApp Image 2026-05-31 at 8.52.41 PM.jpeg',
+    title: '🏥 تحليل بيانات الخرف',
+    desc: 'تحليل 245 حالة مرضية. 61.89% إناث، 38.11% ذكور. 88.11% من العينة غير مصابين، 9.84% حالات خفيفة جداً. تم تحليل العلاقة بين مستوى التعليم واحتمالية الإصابة، وكذلك الحالة الاجتماعية والعمر. التعليم الجامعي ارتبط بانخفاض الحالات المتوسطة.'
+  },
+  customer: {
+    img: 'WhatsApp Image 2026-05-31 at 8.54.04 PM.jpeg',
+    title: '📈 تحليل العملاء والتسويق',
+    desc: 'تحليل سلوك 2205 عميل. إجمالي المبيعات أكثر من 1 مليون، متوسط إنفاق العميل 562.76، متوسط الزيارات الشهرية للموقع 12,000. تم تحليل العلاقة بين وجود الأطفال (Kidhome/Teenhome) والإنفاق، وتأثير الحالة الاجتماعية والتعليم على سلوك الشراء.'
+  }
+};
+
+function openModal(key) {
+  const p = projectsData[key];
+  if(p){
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal({target: document.getElementById('modalOverlay')}); });
+</script>
+</body>
+</html>
